@@ -1,0 +1,14 @@
+{
+  "Лёгкая": {
+    "played": 1,
+    "best_seconds": 268
+  },
+  "Средняя": {
+    "played": 0,
+    "best_seconds": null
+  },
+  "Сложная": {
+    "played": 0,
+    "best_seconds": null
+  }
+}
