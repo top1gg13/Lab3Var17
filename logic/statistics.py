@@ -9,7 +9,6 @@ from pathlib import Path
 LEVELS = ("Лёгкая", "Средняя", "Сложная")
 
 
-# Находит файл статистики рядом с main.py.
 def statistics_path():
     return Path(__file__).resolve().parents[1] / "statistics.json"
 
@@ -22,7 +21,6 @@ def empty_statistics():
 # Защищает файл от одновременного обновления из двух процессов.
 @contextmanager
 def statistics_lock(path):
-    # A second application window must finish reading and saving before we write.
     name = hashlib.sha256(os.fsencode(os.path.normcase(path))).hexdigest()
     lock_path = Path(tempfile.gettempdir()) / f"lab3var17-{name}.lock"
     with lock_path.open("a+b") as lock:
@@ -31,11 +29,6 @@ def statistics_lock(path):
 
             lock.seek(0)
             msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
-        else:
-            import fcntl
-
-            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
-        yield
 
 
 # Читает JSON и проверяет счётчики и рекорды.

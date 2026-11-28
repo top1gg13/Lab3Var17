@@ -16,7 +16,6 @@ class Game:
         self.started_at = time.monotonic()
         self.finished_at = None
 
-    # Проверяет, зафиксировано ли окончание партии.
     @property
     def finished(self):
         return self.finished_at is not None
