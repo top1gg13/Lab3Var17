@@ -47,5 +47,5 @@ def show_message(parent, title, message, button_text, on_close):
     dialog.deiconify()
     dialog.update_idletasks()
     dialog.grab_set()
-    button.focus_set()
+    dialog.focus_set()
     return dialog
