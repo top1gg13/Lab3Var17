@@ -29,6 +29,11 @@ def statistics_lock(path):
 
             lock.seek(0)
             msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        yield
 
 
 # Читает JSON и проверяет счётчики и рекорды.
